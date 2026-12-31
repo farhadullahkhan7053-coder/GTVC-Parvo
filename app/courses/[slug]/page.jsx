@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, GraduationCap, Briefcase, Award, CheckCircle } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
+import { getCourseImage } from "@/lib/course-images";
 import { getCourseBySlug, getPublicCourses, getSettings } from "@/lib/content";
 
 export async function generateMetadata({ params }) {
@@ -19,8 +20,9 @@ export async function generateMetadata({ params }) {
 
 export default async function CourseDetailsPage({ params }) {
   const { slug } = await params;
-  const course = await getCourseBySlug(slug);
+  const [course, settings] = await Promise.all([getCourseBySlug(slug), getSettings()]);
   if (!course) notFound();
+  const { src, illustrative } = getCourseImage(course);
   
   const related = (await getPublicCourses(4))
     .filter((item) => item.slug !== course.slug)
@@ -97,6 +99,11 @@ export default async function CourseDetailsPage({ params }) {
             </Link>
           </div>
           
+          <aside className="space-y-6">
+            {src && <figure className="overflow-hidden rounded-2xl border border-brand-100 bg-slate-50 shadow-soft">
+              <img src={src} alt={`${course.title} — ${illustrative ? "illustrative training scene" : "training facility or activity"}`} width={640} height={480} className="aspect-[4/3] w-full object-cover" />
+              {illustrative && <figcaption className="px-4 py-2 text-xs text-slate-500">Illustrative image of vocational training in Pakistan.</figcaption>}
+            </figure>}
           {/* Right side registration card */}
           <div className="rounded-2xl border border-brand-100 bg-brand-900 p-8 text-white shadow-2xl relative overflow-hidden min-h-[400px] flex flex-col justify-between animate-slide-in-right">
             <div className="absolute -right-10 -top-10 w-36 h-36 bg-gold/15 rounded-full blur-2xl pointer-events-none" />
@@ -142,6 +149,7 @@ export default async function CourseDetailsPage({ params }) {
               </Link>
             </div>
           </div>
+          </aside>
         </div>
         
         {/* Related Courses */}
@@ -163,3 +171,4 @@ export default async function CourseDetailsPage({ params }) {
     </section>
   );
 }
+

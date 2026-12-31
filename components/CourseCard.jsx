@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getCourseImage } from "@/lib/course-images";
 import { ArrowRight, Clock, Monitor, Scissors, Sparkles, GraduationCap } from "lucide-react";
 
 function getCourseIconAndGradient(title) {
@@ -29,21 +30,17 @@ function getCourseIconAndGradient(title) {
 
 export default function CourseCard({ course, style }) {
   const { Icon, gradient } = getCourseIconAndGradient(course.title);
+  const { src, illustrative } = getCourseImage(course);
   
   return (
     <article style={style} className="group overflow-hidden rounded-2xl bg-white shadow-soft border border-slate-100 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-gold/20 animate-fade-in-up">
-      {/* Dynamic Graphic Header */}
-      <div className={`relative h-44 bg-gradient-to-br ${gradient} overflow-hidden flex items-center justify-center`}>
-        {/* Subtle grid and radial light overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.15)_0%,transparent_60%)]" />
-        <div className="absolute inset-0 bg-white/[0.03] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:16px_16px]" />
-        
-        {/* Icon in glassmorphic badge */}
-        <div className="relative rounded-2xl bg-white/10 border border-white/20 p-5 backdrop-blur-md shadow-inner text-white transform group-hover:scale-110 transition-transform duration-500">
-          <Icon size={36} className="stroke-[2]" />
-        </div>
+      <div className={`relative aspect-[16/9] overflow-hidden bg-gradient-to-br ${gradient} flex items-center justify-center`}>
+        {src ? <>
+          <img src={src} alt={`${course.title} — ${illustrative ? "illustrative training scene" : "training facility or activity"}`} width={640} height={360} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          {illustrative && <span className="absolute bottom-2 right-2 rounded bg-black/65 px-2 py-1 text-[10px] font-medium text-white">Illustrative image</span>}
+        </> : <Icon size={36} className="text-white" aria-hidden="true" />}
       </div>
-      
+
       <div className="p-6">
         <div className="mb-3.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-700">
           <span className="flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 ring-1 ring-brand-100/50">
@@ -74,3 +71,4 @@ export default function CourseCard({ course, style }) {
     </article>
   );
 }
+
