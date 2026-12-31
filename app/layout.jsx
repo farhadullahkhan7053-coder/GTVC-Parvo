@@ -19,9 +19,10 @@ export default async function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className="font-sans antialiased" suppressHydrationWarning>
         <Header settings={settings} />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer settings={settings} />
       </body>
     </html>
   );
 }
+

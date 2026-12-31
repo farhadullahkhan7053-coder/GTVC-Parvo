@@ -23,15 +23,15 @@ const officialLinks = [
 ];
 
 export default function Footer({ settings }) {
-  const quickLinks = ["About", "Courses", "Admission", "Facilities", "Gallery", "Contact"];
+  const quickLinks = [["About the institute", "/about"], ["Programs", "/courses"], ["Admissions", "/admission"], ["News & notices", "/announcements"], ["Facilities", "/facilities"], ["Gallery", "/gallery"], ["Alumni", "/alumni"], ["Contact", "/contact"]];
   return (
-    <footer className="bg-brand-900 text-white">
-      <div className="container grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <footer className="bg-brand-950 text-white">
+      <div className="container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <img src="/logo.png" alt="Logo" className="h-10 w-10 shrink-0 object-contain bg-white rounded p-0.5" />
+            <img src="/logo.png" alt="Logo" className="h-14 w-14 shrink-0 object-contain bg-white rounded p-0.5" />
             <div>
-              <h2 className="text-base font-black leading-tight">{settings.institute_name}</h2>
+              <h2 className="text-base font-bold leading-tight">{settings.institute_name}</h2>
               <p className="font-semibold text-gold text-xs leading-none mt-1">{settings.short_name}</p>
             </div>
           </div>
@@ -64,12 +64,12 @@ export default function Footer({ settings }) {
           )}
         </div>
         <div>
-          <h3 className="font-bold text-gold tracking-wider uppercase text-xs mb-4">Quick Links</h3>
+          <h3 className="font-bold text-gold tracking-wide uppercase text-xs mb-4">Quick Links</h3>
           <div className="mt-4 grid gap-2.5 text-sm text-brand-100">
-            {quickLinks.map((item) => (
+            {quickLinks.map(([item, href]) => (
               <Link 
                 key={item} 
-                href={`/${item.toLowerCase()}`}
+                href={href}
                 className="transition-all duration-300 hover:text-gold hover:translate-x-1.5 inline-block font-medium w-fit"
               >
                 {item}
@@ -78,7 +78,7 @@ export default function Footer({ settings }) {
           </div>
         </div>
         <div>
-          <h3 className="font-bold text-gold tracking-wider uppercase text-xs mb-4">Contact</h3>
+          <h3 className="font-bold text-gold tracking-wide uppercase text-xs mb-4">Contact</h3>
           <div className="mt-4 grid gap-3.5 text-sm text-brand-100 font-medium">
             <p className="flex gap-2.5 items-center"><Phone size={16} className="text-gold shrink-0" /> {settings.phone}</p>
             <p className="flex gap-2.5 items-center"><Mail size={16} className="text-gold shrink-0" /> {settings.email}</p>
@@ -112,3 +112,4 @@ export default function Footer({ settings }) {
     </footer>
   );
 }
+

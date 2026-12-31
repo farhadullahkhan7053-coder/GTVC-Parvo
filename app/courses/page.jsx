@@ -1,58 +1,20 @@
-import CourseCard from "@/components/CourseCard";
-import { getPublicCourses, getSettings } from "@/lib/content";
-import { Award, ExternalLink } from "lucide-react";
-
-export const metadata = { title: "Courses | GTVC (Women) Paroa" };
-
-export default async function CoursesPage() {
-  const [courses, settings] = await Promise.all([
-    getPublicCourses(50),
-    getSettings()
-  ]);
-  return (
-    <section className="section bg-white min-h-[70vh]">
-      <div className="container">
-        <div className="animate-fade-in-down">
-          <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Courses</p>
-          <h1 className="section-title mt-3 text-brand-950 font-black tracking-tight leading-none">Technical and vocational programs</h1>
-        </div>
-        
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {courses.map((course, idx) => (
-            <CourseCard 
-              key={course.id} 
-              course={course} 
-              style={{ animationDelay: `${(idx + 1) * 0.1}s` }}
-            />
-          ))}
-        </div>
-        
-        {!courses.length && <p className="mt-12 rounded-2xl bg-brand-50 p-12 text-center text-slate-500 font-medium animate-fade-in">Courses will be published soon.</p>}
- 
-        {/* NAVTTC Qualifications Alliance Banner */}
-        <div className="mt-16 rounded-3xl bg-slate-50/70 border border-slate-100 p-8 md:p-10 shadow-soft animate-fade-in-up flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex gap-4 items-start">
-            <div className="rounded-2xl bg-brand-100/50 p-4 text-brand-850 shrink-0">
-              <Award size={32} className="stroke-[2.5]" />
-            </div>
-            <div>
-              <h3 className="text-xl font-black text-brand-950 tracking-tight">National Qualification Standards</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 font-semibold max-w-2xl">
-                All vocational, DAE, DIT, and CBT programs at {settings.institute_name} are aligned with modern standards set by the National Vocational and Technical Training Commission (NAVTTC).
-              </p>
-            </div>
-          </div>
-          <a 
-            href="https://navttc.gov.pk/qualifications/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-6 py-3.5 font-bold text-white shadow-md shadow-brand-700/10 transition-all duration-300 hover:bg-brand-800 hover:scale-105 active:scale-95 whitespace-nowrap"
-          >
-            NAVTTC Qualifications <ExternalLink size={16} />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
+import CourseCard from '@/components/CourseCard';
+import { getPublicCourses } from '@/lib/content';
+import Link from 'next/link';
+import { ArrowRight, GraduationCap, Monitor, Wrench } from 'lucide-react';
+export const metadata={title:'Programs | GTVC (Women) Paroa'};
+export default async function CoursesPage(){
+  const courses=await getPublicCourses(50);
+  const dae=courses.filter(c=>/^dae-/i.test(c.slug));
+  const dit=courses.filter(c=>/\bdit\b/i.test(c.slug)||/diploma in information technology/i.test(c.title));
+  const vocational=courses.filter(c=>!dae.includes(c)&&!dit.includes(c));
+  const diploma=[...dae,...dit];
+  const groups=[{id:'dae',title:'Diploma programs',desc:'Three-year DAE and one-year DIT qualifications',Icon:GraduationCap,list:diploma},{id:'vocational',title:'Vocational & short courses',desc:'Practical, skills-based training programs',Icon:Wrench,list:vocational}];
+  const navigation=[{id:'dae',label:'DAE diplomas',Icon:GraduationCap,list:dae},{id:'dit',label:'DIT diploma',Icon:Monitor,list:dit},{id:'vocational',label:'Short courses',Icon:Wrench,list:vocational}];
+  return <>
+    <section className="bg-brand-950 py-12 text-white sm:py-16"><div className="container"><p className="mb-4 text-sm text-brand-200"><Link href="/" className="hover:text-white">Home</Link> / Programs</p><h1 className="font-serif text-4xl tracking-tight sm:text-5xl">Technical & vocational programs</h1><p className="mt-4 max-w-2xl text-lg leading-7 text-brand-100">Explore diplomas and short courses, their duration and entry requirements.</p></div></section>
+    <nav aria-label="Program categories" className="border-b border-brand-100 bg-white"><div className="container flex flex-wrap gap-x-8 gap-y-3 py-4">{navigation.filter(g=>g.list.length).map(g=><a href={`#${g.id}`} key={g.id} className="flex items-center gap-2 text-sm font-bold text-brand-700 hover:underline"><g.Icon size={18}/>{g.label} ({g.list.length})</a>)}</div></nav>
+    <div className="container py-10 sm:py-14">{groups.filter(g=>g.list.length).map(g=><section id={g.id} key={g.id} className="mb-14 scroll-mt-5 border-b border-brand-100 pb-12 last:border-0"><h2 className="section-title !text-[clamp(1.65rem,3vw,2.35rem)]">{g.title}</h2><p className="mt-2 text-slate-600">{g.desc}</p><div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{g.list.map(c=><div key={c.id} id={dit.includes(c)?"dit":undefined} className="scroll-mt-5"><CourseCard course={c}/></div>)}</div></section>)}{!courses.length&&<p className="py-8">Programs will be published soon.</p>}
+    <div className="flex flex-wrap items-center justify-between gap-5 rounded-lg border border-brand-100 bg-brand-50 p-6"><div><h2 className="font-serif text-2xl text-brand-950">Ready to apply?</h2><p className="mt-2 text-sm text-slate-600">Review the admission process and contact the institute for current details.</p></div><Link href="/admission" className="inline-flex items-center gap-2 rounded-md bg-brand-800 px-5 py-3 font-bold text-white">Admission information <ArrowRight size={16}/></Link></div></div>
+  </>;
 }
-
