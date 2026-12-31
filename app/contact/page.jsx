@@ -2,7 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { getSettings } from "@/lib/content";
 
-export const metadata = { title: "Contact | GPI W D.I. Khan" };
+export const metadata = { title: "Contact | GTVC Parova" };
 
 export default async function ContactPage() {
   const settings = await getSettings();
@@ -30,7 +30,7 @@ export default async function ContactPage() {
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="GPI W D.I. Khan Location Map"
+                title="GTVC (G) Parova Location Map"
               />
             </div>
           </div>

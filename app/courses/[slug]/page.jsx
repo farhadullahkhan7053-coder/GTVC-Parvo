@@ -2,15 +2,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, GraduationCap, Briefcase, Award, CheckCircle } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
-import { getCourseBySlug, getPublicCourses } from "@/lib/content";
+import { getCourseBySlug, getPublicCourses, getSettings } from "@/lib/content";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const course = await getCourseBySlug(slug);
+  const [course, settings] = await Promise.all([
+    getCourseBySlug(slug),
+    getSettings()
+  ]);
   return { 
     title: course 
-      ? `${course.title} | Courses | GPI W D.I. Khan` 
-      : "Course Details | GPI W D.I. Khan" 
+      ? `${course.title} | Courses | ${settings.short_name}` 
+      : `Course Details | ${settings.short_name}` 
   };
 }
 
@@ -94,14 +97,50 @@ export default async function CourseDetailsPage({ params }) {
             </Link>
           </div>
           
-          {/* Right side image */}
-          <div className="relative group overflow-hidden rounded-2xl shadow-soft animate-slide-in-right">
-            <div className="absolute inset-0 bg-brand-900/10 mix-blend-multiply transition-opacity group-hover:opacity-0 duration-500" />
-            <img 
-              className="h-[480px] w-full rounded-2xl object-cover transition-transform duration-700 group-hover:scale-105" 
-              src={course.image || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1000&auto=format&fit=crop"} 
-              alt={course.title} 
-            />
+          {/* Right side registration card */}
+          <div className="rounded-2xl border border-brand-100 bg-brand-900 p-8 text-white shadow-2xl relative overflow-hidden min-h-[400px] flex flex-col justify-between animate-slide-in-right">
+            <div className="absolute -right-10 -top-10 w-36 h-36 bg-gold/15 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute -left-10 -bottom-10 w-36 h-36 bg-brand-500/10 rounded-full blur-2xl pointer-events-none" />
+            
+            <div className="relative z-10">
+              <span className="inline-flex rounded-full bg-gold px-3.5 py-1 text-xs font-black uppercase tracking-wider text-brand-950">
+                Course Registration
+              </span>
+              <h3 className="text-2xl font-black mt-5 tracking-tight text-white leading-tight">Ready to enroll?</h3>
+              <p className="mt-4 text-slate-300 text-sm leading-relaxed">
+                Contact our admission desk to pick up an application form, visit our workshops, or check hostel eligibility.
+              </p>
+              
+              <div className="mt-8 space-y-4 text-sm font-semibold">
+                <div className="flex items-center gap-3">
+                  <span className="text-gold text-lg">📞</span>
+                  <span>{settings.phone}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-gold text-lg">✉️</span>
+                  <span>{settings.email}</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="text-gold text-lg mt-0.5">📍</span>
+                  <span className="leading-relaxed text-xs">{settings.address}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="mt-8 pt-6 border-t border-white/10 relative z-10 flex flex-col sm:flex-row gap-3">
+              <Link 
+                href="/admission" 
+                className="flex-1 text-center rounded-lg bg-gold px-5 py-3 font-black text-brand-950 transition-all hover:bg-yellow-400 hover:scale-105 active:scale-95 text-sm"
+              >
+                Admission Process
+              </Link>
+              <Link 
+                href="/contact" 
+                className="flex-1 text-center rounded-lg border border-white/30 bg-white/5 backdrop-blur-sm px-5 py-3 font-bold text-white transition-all hover:bg-white/10 hover:scale-105 active:scale-95 text-sm"
+              >
+                Send Message
+              </Link>
+            </div>
           </div>
         </div>
         

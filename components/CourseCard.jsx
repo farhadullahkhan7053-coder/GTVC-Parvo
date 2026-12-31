@@ -1,17 +1,49 @@
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, Monitor, Scissors, Sparkles, GraduationCap } from "lucide-react";
+
+function getCourseIconAndGradient(title) {
+  const t = title.toLowerCase();
+  if (t.includes("computer") || t.includes("dit") || t.includes("information") || t.includes("typing") || t.includes("office")) {
+    return {
+      Icon: Monitor,
+      gradient: "from-cyan-600 via-blue-700 to-brand-900"
+    };
+  }
+  if (t.includes("fashion") || t.includes("dress") || t.includes("sewing") || t.includes("embroidery") || t.includes("designing") || t.includes("tailoring")) {
+    return {
+      Icon: Scissors,
+      gradient: "from-pink-600 via-rose-700 to-red-900"
+    };
+  }
+  if (t.includes("beauty") || t.includes("hair") || t.includes("art") || t.includes("exhibition") || t.includes("cosmetology")) {
+    return {
+      Icon: Sparkles,
+      gradient: "from-purple-600 via-fuchsia-700 to-brand-900"
+    };
+  }
+  return {
+    Icon: GraduationCap,
+    gradient: "from-brand-800 via-brand-900 to-slate-900"
+  };
+}
 
 export default function CourseCard({ course, style }) {
+  const { Icon, gradient } = getCourseIconAndGradient(course.title);
+  
   return (
     <article style={style} className="group overflow-hidden rounded-2xl bg-white shadow-soft border border-slate-100 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-gold/20 animate-fade-in-up">
-      <div className="relative h-52 bg-brand-100 overflow-hidden">
-        <img 
-          src={course.image || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=900&auto=format&fit=crop"} 
-          alt={course.title} 
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" 
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      {/* Dynamic Graphic Header */}
+      <div className={`relative h-44 bg-gradient-to-br ${gradient} overflow-hidden flex items-center justify-center`}>
+        {/* Subtle grid and radial light overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.15)_0%,transparent_60%)]" />
+        <div className="absolute inset-0 bg-white/[0.03] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:16px_16px]" />
+        
+        {/* Icon in glassmorphic badge */}
+        <div className="relative rounded-2xl bg-white/10 border border-white/20 p-5 backdrop-blur-md shadow-inner text-white transform group-hover:scale-110 transition-transform duration-500">
+          <Icon size={36} className="stroke-[2]" />
+        </div>
       </div>
+      
       <div className="p-6">
         <div className="mb-3.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-700">
           <span className="flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 ring-1 ring-brand-100/50">

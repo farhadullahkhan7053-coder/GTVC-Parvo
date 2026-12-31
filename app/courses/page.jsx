@@ -1,11 +1,14 @@
 import CourseCard from "@/components/CourseCard";
-import { getPublicCourses } from "@/lib/content";
+import { getPublicCourses, getSettings } from "@/lib/content";
 import { Award, ExternalLink } from "lucide-react";
 
-export const metadata = { title: "Courses | GPI W D.I. Khan" };
+export const metadata = { title: "Courses | GTVC Parova" };
 
 export default async function CoursesPage() {
-  const courses = await getPublicCourses(50);
+  const [courses, settings] = await Promise.all([
+    getPublicCourses(50),
+    getSettings()
+  ]);
   return (
     <section className="section bg-white min-h-[70vh]">
       <div className="container">
@@ -25,7 +28,7 @@ export default async function CoursesPage() {
         </div>
         
         {!courses.length && <p className="mt-12 rounded-2xl bg-brand-50 p-12 text-center text-slate-500 font-medium animate-fade-in">Courses will be published soon.</p>}
-
+ 
         {/* NAVTTC Qualifications Alliance Banner */}
         <div className="mt-16 rounded-3xl bg-slate-50/70 border border-slate-100 p-8 md:p-10 shadow-soft animate-fade-in-up flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex gap-4 items-start">
@@ -35,7 +38,7 @@ export default async function CoursesPage() {
             <div>
               <h3 className="text-xl font-black text-brand-950 tracking-tight">National Qualification Standards</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 font-semibold max-w-2xl">
-                All vocational, DAE, DIT, and CBT programs at Government Polytechnic Institute (Women) D.I. Khan are aligned with modern standards set by the National Vocational and Technical Training Commission (NAVTTC).
+                All vocational, DAE, DIT, and CBT programs at {settings.institute_name} are aligned with modern standards set by the National Vocational and Technical Training Commission (NAVTTC).
               </p>
             </div>
           </div>

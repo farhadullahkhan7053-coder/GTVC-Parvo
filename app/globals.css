@@ -12,8 +12,8 @@
 
 body {
   margin: 0;
-  background: #f7faf8;
-  color: #10251a;
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 a {
@@ -31,7 +31,7 @@ a {
 }
 
 .section-title {
-  color: #08351f;
+  color: #0b1a3e;
   font-size: clamp(2rem, 4vw, 3.1rem);
   font-weight: 800;
   line-height: 1.08;
@@ -43,7 +43,7 @@ a {
 }
 
 .focus-ring:focus-visible {
-  outline-color: #c9a227;
+  outline-color: #eab308;
 }
 
 /* Custom Animation Utility Classes */
@@ -148,10 +148,10 @@ a {
 
 @keyframes pulseGlow {
   0% {
-    box-shadow: 0 0 5px rgba(201, 162, 39, 0.2);
+    box-shadow: 0 0 5px rgba(234, 179, 8, 0.2);
   }
   100% {
-    box-shadow: 0 0 20px rgba(201, 162, 39, 0.6);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.6);
   }
 }
 

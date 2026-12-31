@@ -1,0 +1,9 @@
+@echo off
+set "PATH=C:\Users\WENSAM COMPUTER DIK\AppData\Local\Microsoft\WinGet\Packages\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\node-v24.16.0-win-x64;%PATH%"
+echo Starting MySQL Database...
+start "" "C:\xampp\mysql\bin\mysqld.exe" --defaults-file="C:\xampp\mysql\bin\my.ini" --standalone
+echo Waiting for Database to initialize...
+ping -n 4 127.0.0.1 >nul
+echo Starting Next.js Web Server...
+cd /d "c:\Users\WENSAM COMPUTER DIK\Documents\Parova College"
+npm.cmd run dev

@@ -31,7 +31,7 @@ server.on("close", () => {
 });
 
 server.listen(port, hostname, () => {
-  console.log(`GPI W website running at http://${hostname}:${port}`);
+  console.log(`GTVC (G) Parova website running at http://${hostname}:${port}`);
 });
 
 process.on("SIGTERM", () => {

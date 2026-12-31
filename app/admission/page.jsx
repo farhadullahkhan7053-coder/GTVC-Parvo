@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { CalendarCheck, FileText, GraduationCap, ListChecks, Download, ArrowRight } from "lucide-react";
+import { getSettings } from "@/lib/content";
 
-export const metadata = { title: "Admission | GPI W D.I. Khan" };
+export const metadata = { title: "Admission | GTVC Parova" };
 
-export default function AdmissionPage() {
+export default async function AdmissionPage() {
+  const settings = await getSettings();
   return (
     <section className="section bg-white min-h-[70vh]">
       <div className="container">
@@ -15,10 +17,10 @@ export default function AdmissionPage() {
         {/* Advertisement Flyer Section */}
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-center bg-slate-50/50 rounded-3xl p-8 border border-slate-100 shadow-soft animate-fade-in-up">
           <div>
-            <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Official Advertisement</p>
+            <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Official Announcement</p>
             <h2 className="text-3xl font-black text-brand-950 tracking-tight mt-3">Admissions Open — Current Session</h2>
             <p className="mt-4 leading-relaxed text-slate-600 font-medium text-base">
-              Government Polytechnic Institute (Women) Dera Ismail Khan announces admissions for the current academic session. Explore our accredited programs and vocational courses designed to build career-ready skills.
+              {settings.institute_name} announces admissions for the current academic session. Explore our accredited programs and vocational courses designed to build career-ready skills.
             </p>
             <div className="mt-6 space-y-3 font-semibold text-brand-950 text-sm">
               <p className="flex items-center gap-2">
@@ -34,25 +36,34 @@ export default function AdmissionPage() {
                 Hostel and Daycare Facilities Available
               </p>
             </div>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a 
-                href="/uploads/admission_advertisement.jpg" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-700 px-6 py-3 font-bold text-white shadow-md shadow-brand-700/15 transition-all duration-300 hover:bg-brand-800 hover:scale-105 active:scale-95"
-              >
-                View Full Flyer <ArrowRight size={16} />
-              </a>
-            </div>
           </div>
-          <div className="relative group overflow-hidden rounded-2xl shadow-soft border border-slate-200 bg-white p-2">
-            <a href="/uploads/admission_advertisement.jpg" target="_blank" rel="noopener noreferrer">
-              <img 
-                src="/uploads/admission_advertisement.jpg" 
-                alt="Admission Advertisement Flyer" 
-                className="w-full rounded-xl object-contain transition-transform duration-700 group-hover:scale-[1.02]" 
-              />
-            </a>
+          <div className="rounded-2xl border border-brand-100 bg-brand-900 p-8 text-white shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full blur-2xl pointer-events-none" />
+            <h3 className="text-xl font-black text-gold tracking-tight">Admission Helpline</h3>
+            <p className="text-xs text-brand-200 font-semibold mt-1 uppercase tracking-wider">For queries, visits or form submissions:</p>
+            <div className="mt-6 space-y-4 text-sm font-medium text-brand-50">
+              <div className="flex items-start gap-3">
+                <span className="text-gold mt-0.5">📞</span>
+                <div>
+                  <p className="text-slate-450 text-xs font-bold uppercase tracking-wider">Phone / WhatsApp</p>
+                  <p className="font-extrabold text-white mt-0.5">{settings.phone}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-gold mt-0.5">✉️</span>
+                <div>
+                  <p className="text-slate-450 text-xs font-bold uppercase tracking-wider">Email Address</p>
+                  <p className="font-extrabold text-white mt-0.5">{settings.email}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-gold mt-0.5">📍</span>
+                <div>
+                  <p className="text-slate-450 text-xs font-bold uppercase tracking-wider">Office Address</p>
+                  <p className="font-extrabold text-white mt-0.5 leading-relaxed">{settings.address}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         
@@ -73,7 +84,7 @@ export default function AdmissionPage() {
           <Step 
             icon={ListChecks} 
             title="Submit Form" 
-            text="Submit the admission form at the institute office before deadline." 
+            text="Obtain the admission form for 500 rupees and submit it at the office before the deadline." 
             delay="0.3s"
           />
           <Step 
@@ -85,7 +96,7 @@ export default function AdmissionPage() {
         </div>
         
         {/* Info Grid */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
           <Info 
             title="Eligibility Criteria" 
             items={[
@@ -105,6 +116,15 @@ export default function AdmissionPage() {
               "Domicile or residence proof where applicable"
             ]} 
             delay="0.3s"
+          />
+          <Info 
+            title="Admission Fee & Charges" 
+            items={[
+              "Admission Form Price: 500 Rupees",
+              "Payable at the institute office upon collection",
+              "Includes prospectus and processing charges"
+            ]} 
+            delay="0.4s"
           />
         </div>
         

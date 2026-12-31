@@ -1,6 +1,6 @@
 import { getSettings } from "@/lib/content";
 
-export const metadata = { title: "About | GPI W D.I. Khan" };
+export const metadata = { title: "About | GTVC Parova" };
 
 export default async function AboutPage() {
   const settings = await getSettings();
@@ -14,7 +14,7 @@ export default async function AboutPage() {
         
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-start">
           <div className="space-y-6 leading-relaxed text-slate-600 font-medium text-base animate-slide-in-left">
-            <p>Government Polytechnic Institute for Women, D.I. Khan is dedicated to technical and vocational education for women. The institute focuses on practical training, discipline, employability, and confidence-building through professional courses and workshop-based learning.</p>
+            <p>{settings.institute_name} is dedicated to technical and vocational education for women. The institute focuses on practical training, discipline, employability, and confidence-building through professional courses and workshop-based learning.</p>
             <p>Its programs support students who want to enter employment, start small businesses, improve household income, or continue technical education with stronger foundations.</p>
             
             <div className="grid gap-6 md:grid-cols-2 pt-6">
@@ -26,15 +26,20 @@ export default async function AboutPage() {
           </div>
           
           <div className="space-y-6 animate-slide-in-right">
-            <div className="relative group overflow-hidden rounded-2xl shadow-soft">
-              <div className="absolute inset-0 bg-brand-900/10 mix-blend-multiply transition-opacity group-hover:opacity-0 duration-500" />
-              <img className="h-72 w-full rounded-2xl object-cover transition-transform duration-700 group-hover:scale-105" src="/uploads/typing.jpg" alt="GPI W Typing Class" />
-            </div>
-            
-            <div className="rounded-2xl bg-brand-900 p-8 text-white shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gold/10 rounded-full blur-xl pointer-events-none" />
-              <h2 className="text-2xl font-black text-gold tracking-tight">Principal Message</h2>
-              <p className="mt-4 leading-relaxed text-brand-50/95 font-medium italic">"{settings.principal_message}"</p>
+            <div className="rounded-2xl bg-brand-900 p-8 text-white shadow-2xl relative overflow-hidden min-h-[350px] flex flex-col justify-between">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gold/15 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl pointer-events-none" />
+              <div>
+                <span className="text-gold text-5xl font-serif leading-none">“</span>
+                <h2 className="text-2xl font-black text-gold tracking-tight -mt-2">Principal Message</h2>
+                <p className="mt-4 leading-relaxed text-brand-50/95 font-medium italic text-base">
+                  "{settings.principal_message}"
+                </p>
+              </div>
+              <div className="mt-6 pt-6 border-t border-white/10">
+                <p className="font-black text-white text-sm">Principal</p>
+                <p className="text-xs text-brand-200 mt-1 font-semibold">{settings.institute_name}</p>
+              </div>
             </div>
           </div>
         </div>

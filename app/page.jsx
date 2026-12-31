@@ -48,13 +48,28 @@ export default async function HomePage() {
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div className="animate-slide-in-left">
             <p className="font-extrabold text-gold uppercase tracking-wider text-xs">About Institute</p>
-            <h2 className="section-title mt-3 text-brand-950 font-black tracking-tight leading-[1.15]">A professional learning space for women in D.I. Khan</h2>
-            <p className="mt-6 leading-relaxed text-slate-600 font-medium text-base">Government Polytechnic Institute for Women provides technical and vocational education designed around practical skills, confidence, discipline, and employability. The institute supports women in building career-ready expertise through labs, workshops, and trained instructors.</p>
+            <h2 className="section-title mt-3 text-brand-950 font-black tracking-tight leading-[1.15]">A professional learning space for women in Parova</h2>
+            <p className="mt-6 leading-relaxed text-slate-600 font-medium text-base">{settings.institute_name} provides technical and vocational education designed around practical skills, confidence, discipline, and employability. The institute supports women in building career-ready expertise through labs, workshops, and trained instructors.</p>
             <Link href="/about" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-brand-700 px-6 py-3.5 font-bold text-white shadow-md shadow-brand-700/15 transition-all duration-300 hover:bg-brand-800 hover:scale-105 active:scale-95">Learn More</Link>
           </div>
-          <div className="relative group overflow-hidden rounded-2xl shadow-soft animate-slide-in-right">
-            <div className="absolute inset-0 bg-brand-900/10 mix-blend-multiply transition-opacity group-hover:opacity-0 duration-500" />
-            <img style={{ height: '420px' }} className="w-full rounded-2xl object-cover transition-transform duration-700 group-hover:scale-105" src="/uploads/classroom.jpg" alt="Classroom at GPI W" />
+          <div className="relative min-h-[420px] rounded-2xl bg-gradient-to-br from-brand-900 via-brand-850 to-brand-950 p-8 text-white shadow-2xl flex flex-col justify-between overflow-hidden animate-slide-in-right">
+            <div className="absolute -right-16 -top-16 w-48 h-48 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -left-16 -bottom-16 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div>
+              <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Excellence in Skills</p>
+              <h3 className="text-3xl font-black mt-4 leading-tight">Empowering Women, Shaping Futures</h3>
+              <p className="mt-4 text-slate-350 text-sm leading-relaxed">Through high-quality technical education, specialized workshops, and dedicated instructors, we help our students achieve financial independence and professional confidence.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-white/10">
+              <div>
+                <p className="text-2xl font-black text-gold">100%</p>
+                <p className="text-xs text-slate-400 font-bold mt-1 uppercase tracking-wide">Practical Training</p>
+              </div>
+              <div>
+                <p className="text-2xl font-black text-gold">NAVTTC</p>
+                <p className="text-xs text-slate-400 font-bold mt-1 uppercase tracking-wide">Accredited</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -107,7 +122,7 @@ export default async function HomePage() {
         <div className="container grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="animate-slide-in-left">
             <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Admissions Open</p>
-            <h2 className="section-title mt-3 text-brand-950 font-black tracking-tight leading-[1.15]">Join Government Polytechnic Institute (Women) D.I. Khan</h2>
+            <h2 className="section-title mt-3 text-brand-950 font-black tracking-tight leading-[1.15]">Join {settings.institute_name}</h2>
             <p className="mt-6 leading-relaxed text-slate-600 font-medium text-base">
               Applications are invited for DAE (Computer & Fashion Designing), DIT, and various vocational short courses. Hostel accommodations and daycare facilities are available for students.
             </p>
@@ -118,31 +133,34 @@ export default async function HomePage() {
               >
                 Admission Details <ArrowRight size={18} />
               </Link>
-              <a 
-                href="/uploads/admission_advertisement.jpg" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-brand-200 bg-white px-6 py-3.5 font-bold text-brand-800 transition-all duration-300 hover:bg-brand-50 hover:border-brand-350 hover:scale-105 active:scale-95"
-              >
-                View Advertisement Flyer
-              </a>
             </div>
           </div>
-          <div className="relative group overflow-hidden rounded-2xl shadow-soft border border-slate-200 bg-white p-2 animate-slide-in-right">
-            <a href="/uploads/admission_advertisement.jpg" target="_blank" rel="noopener noreferrer">
-              <img 
-                src="/uploads/admission_advertisement.jpg" 
-                alt="Admission Advertisement Flyer" 
-                className="w-full rounded-xl object-contain max-h-[450px] transition-transform duration-700 group-hover:scale-[1.02]" 
-              />
-            </a>
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-8 shadow-soft animate-slide-in-right">
+            <h3 className="text-xl font-black text-brand-950 tracking-tight">Admission Checklist</h3>
+            <p className="text-xs text-slate-400 font-bold mt-1 uppercase tracking-wider">Please prepare the following documents:</p>
+            <div className="mt-6 space-y-4 text-sm text-slate-600 font-semibold">
+              {[
+                "Attested copy of Matriculation Marksheet/Certificate",
+                "Attested copy of Candidate CNIC or Form-B",
+                "Attested copy of Father/Guardian CNIC",
+                "4 passport-sized photographs (Blue background)",
+                "Domicile Certificate (KP / D.I. Khan)"
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <span className="flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-black text-brand-800 border border-brand-100/50">
+                    {i + 1}
+                  </span>
+                  <p className="leading-relaxed mt-0.5">{item}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Stats Section with Glassmorphism */}
       <section className="section bg-brand-900 relative overflow-hidden py-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(25,114,69,0.35),transparent_70%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.35),transparent_70%)] pointer-events-none" />
         <div className="container grid gap-6 sm:grid-cols-2 lg:grid-cols-4 relative z-10">
           <StatsCard label="Total Students" value={stats.students} style={{ animationDelay: "0.1s" }} />
           <StatsCard label="Total Staff" value={stats.staff} style={{ animationDelay: "0.2s" }} />
@@ -153,18 +171,21 @@ export default async function HomePage() {
       
       {/* Principal Message Section */}
       <section className="section bg-white overflow-hidden">
-        <div className="container grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
-          <div className="relative group overflow-hidden rounded-2xl shadow-soft animate-slide-in-left">
-            <div className="absolute inset-0 bg-brand-900/10 mix-blend-multiply transition-opacity group-hover:opacity-0 duration-500" />
-            <img className="h-96 w-full rounded-2xl object-cover transition-transform duration-700 group-hover:scale-105" src="/uploads/staff_meeting.jpg" alt="GPI W Faculty Meeting" />
-          </div>
-          <div className="rounded-2xl bg-brand-900 p-10 text-white shadow-2xl relative overflow-hidden animate-slide-in-right">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full blur-2xl pointer-events-none" />
-            <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Principal Message</p>
-            <p className="mt-5 text-lg leading-relaxed text-brand-50/95 font-medium italic">"{settings.principal_message}"</p>
-            <div className="mt-8 pt-6 border-t border-white/10 flex flex-col">
-              <span className="font-black text-white text-base">Principal</span>
-              <span className="text-sm text-brand-200 mt-1 font-semibold">{settings.institute_name}</span>
+        <div className="container max-w-4xl mx-auto">
+          <div className="rounded-3xl bg-brand-900 p-10 md:p-12 text-white shadow-2xl relative overflow-hidden animate-fade-in-up">
+            <div className="absolute -top-16 -right-16 w-48 h-48 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-brand-500/15 rounded-full blur-3xl pointer-events-none" />
+            <div className="text-center">
+              <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Principal Message</p>
+              <span className="block mt-6 text-gold opacity-30 text-6xl font-serif leading-none">“</span>
+              <p className="mt-2 text-xl md:text-2xl leading-relaxed text-brand-50/95 font-medium italic">
+                "{settings.principal_message}"
+              </p>
+              <span className="block text-gold opacity-30 text-6xl font-serif leading-none -mt-4">”</span>
+              <div className="mt-8 pt-8 border-t border-white/10 max-w-md mx-auto">
+                <span className="font-black text-white text-lg">Principal</span>
+                <span className="block text-sm text-brand-200 mt-1 font-semibold">{settings.institute_name}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -191,7 +212,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
             <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Features</p>
-            <h2 className="section-title mt-3 text-brand-950 font-black tracking-tight">Why Choose GPI W D.I. Khan</h2>
+            <h2 className="section-title mt-3 text-brand-950 font-black tracking-tight">Why Choose GTVC (G) Parova</h2>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
@@ -248,7 +269,7 @@ export default async function HomePage() {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="GPI W D.I. Khan Location"
+              title="GTVC (G) Parova Location"
             />
           </div>
         </div>

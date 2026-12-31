@@ -1,6 +1,6 @@
 import { BookOpen, Brush, Building2, Computer, Scissors, Sparkles, UsersRound, Wrench } from "lucide-react";
 
-export const metadata = { title: "Facilities | GPI W D.I. Khan" };
+export const metadata = { title: "Facilities | GTVC Parova" };
 
 const facilities = [
   ["Computer Lab", Computer],

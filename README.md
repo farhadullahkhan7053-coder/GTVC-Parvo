@@ -1,4 +1,4 @@
-# Government Polytechnic Institute for Women - GPI W D.I. Khan
+# Government Technical And Vocational Centre For Girls Parova
 
 Complete Next.js website for an official educational institute with public pages, REST APIs, MySQL database, image uploads, authentication, and an admin dashboard.
 
@@ -35,7 +35,7 @@ mysql -u root -p < database/schema.sql
 5. Create or update an admin user:
 
 ```bash
-node scripts/create-admin.mjs admin@gpiw.edu.pk StrongPassword123 "Administrator"
+node scripts/create-admin.mjs admin@gtvcgparova.edu.pk StrongPassword123 "Administrator"
 ```
 
 6. Start the development server:
