@@ -159,3 +159,13 @@ a {
 html {
   scroll-behavior: smooth;
 }
+
+
+/* Calm institutional presentation; respect accessibility preferences. */
+body { color: #17243b; }
+.section { padding-block: clamp(40px, 6vw, 76px); }
+.section-title { font-size: clamp(1.8rem, 3.5vw, 2.65rem); line-height: 1.18; font-weight: 750; letter-spacing: -0.025em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #d49a09; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

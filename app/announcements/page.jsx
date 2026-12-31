@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import AnnouncementCard from "@/components/AnnouncementCard";
 import { getPublicAnnouncements } from "@/lib/content";
 
@@ -30,3 +31,4 @@ export default async function AnnouncementsPage() {
     </section>
   );
 }
+

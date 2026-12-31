@@ -8,7 +8,7 @@ export async function GET(request) {
   try {
     const admin = request.nextUrl.searchParams.get("admin");
     if (admin) await requireAdmin();
-    if (admin && !isDatabaseConfigured()) return ok({ items: await getPublicAnnouncements(100) });
+    if (admin && !isDatabaseConfigured()) return ok({ items: getMockDB().announcements });
     if (!admin) return ok({ items: await getPublicAnnouncements(100) });
     const sql = admin ? "SELECT * FROM announcements ORDER BY date DESC" : "SELECT * FROM announcements WHERE status='published' ORDER BY is_important DESC, date DESC";
     try {
@@ -39,3 +39,4 @@ export async function POST(request) {
     return handleError(error);
   }
 }
+

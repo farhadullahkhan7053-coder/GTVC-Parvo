@@ -21,6 +21,9 @@ export default function FacilitiesPage() {
           <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Facilities</p>
           <h1 className="section-title mt-3 text-brand-950 font-black tracking-tight leading-none">Labs, workshops, and student support</h1>
         </div>
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[["beauty-lab","Beauty training lab"],["classroom","Classroom"],["training-room","Practical training room"]].map(([file,label])=><figure key={file} className="overflow-hidden rounded-xl border border-slate-200"><img src={"/campus/"+file+".jpg"} alt={label} className="aspect-[4/3] w-full object-cover" loading="lazy"/><figcaption className="p-4 font-semibold text-brand-900">{label}</figcaption></figure>)}
+        </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {facilities.map(([name, Icon], idx) => (
             <div 
@@ -40,3 +43,4 @@ export default function FacilitiesPage() {
     </section>
   );
 }
+

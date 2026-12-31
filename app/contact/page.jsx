@@ -21,18 +21,10 @@ export default async function ContactPage() {
             <Info icon={MapPin} label="Campus Address" value={settings.address} />
             <Info icon={Clock} label="Office Timing" value="Monday to Friday, 8:00 AM to 3:00 PM" />
             
-            <div className="relative group overflow-hidden rounded-2xl shadow-soft border border-slate-100 mt-6 h-80">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3393.0!2d70.9016!3d31.8314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x393b7f0000000001%3A0x1!2sGovt.+Polytechnic+Institute+for+Women+D.I.+Khan!5e0!3m2!1sen!2spk!4v1700000000000"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="GTVC (G) Parova Location Map"
-              />
-            </div>
+            <figure className="mt-6 overflow-hidden rounded-xl border border-slate-200">
+              <img src="/campus/entrance.jpg" alt="GTVC Parova campus entrance" className="aspect-[4/3] w-full object-cover" loading="lazy"/>
+              <figcaption className="p-4"><a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(settings.address)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700">Search for campus on Maps</a></figcaption>
+            </figure>
           </div>
           
           <ContactForm />
@@ -55,3 +47,4 @@ function Info({ icon: Icon, label, value }) {
     </div>
   );
 }
+

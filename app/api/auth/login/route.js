@@ -11,7 +11,7 @@ export async function POST(request) {
     response.cookies.set("gpiw_admin", await createToken(user), {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://"),
+      secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 60 * 60 * 8
     });
@@ -20,3 +20,4 @@ export async function POST(request) {
     return handleError(error);
   }
 }
+
