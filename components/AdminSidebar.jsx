@@ -5,8 +5,8 @@ import { BarChart3, Bell, BookOpen, Images, Mail, Settings, UserRound, UsersRoun
 const items = [
   ["overview", "Overview", BarChart3],
   ["courses", "Courses", BookOpen],
-  ["announcements", "Announcements", Bell],
-  ["gallery", "Gallery", Images],
+  ["announcements", "Posts & announcements", Bell],
+  ["gallery", "Photos & videos", Images],
   ["alumni", "Alumni", UsersRound],
   ["messages", "Messages", Mail],
   ["settings", "Settings", Settings],
@@ -20,7 +20,7 @@ export default function AdminSidebar({ active, setActive }) {
         <p className="text-sm font-bold text-gold">GTVC Admin</p>
         <p className="mt-1 text-xs text-brand-100">Content Management</p>
       </div>
-      <nav className="grid gap-1">
+      <nav className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
         {items.map(([id, label, Icon]) => (
           <button key={id} onClick={() => setActive(id)} className={`flex items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-bold ${active === id ? "bg-white text-brand-900" : "text-brand-50 hover:bg-white/10"}`}>
             <Icon size={18} /> {label}
@@ -30,3 +30,4 @@ export default function AdminSidebar({ active, setActive }) {
     </aside>
   );
 }
+

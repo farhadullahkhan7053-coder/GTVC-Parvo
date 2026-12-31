@@ -261,22 +261,58 @@
   ],
   "gallery": [
     {
-      "id": 3,
-      "title": "Faculty Office & Workspace",
+      "id": 101,
+      "title": "Main campus entrance",
+      "category": "Campus",
+      "image": "/campus/entrance.jpg"
+    },
+    {
+      "id": 102,
+      "title": "Institute information hall",
+      "category": "Campus",
+      "image": "/campus/information-hall.jpg"
+    },
+    {
+      "id": 103,
+      "title": "Campus corridor",
+      "category": "Campus",
+      "image": "/campus/corridor.jpg"
+    },
+    {
+      "id": 104,
+      "title": "Classroom",
+      "category": "Classrooms",
+      "image": "/campus/classroom.jpg"
+    },
+    {
+      "id": 105,
+      "title": "Practical training room",
+      "category": "Classrooms",
+      "image": "/campus/training-room.jpg"
+    },
+    {
+      "id": 106,
+      "title": "Beauty training lab",
+      "category": "Labs",
+      "image": "/campus/beauty-lab.jpg"
+    },
+    {
+      "id": 107,
+      "title": "Learning area",
+      "category": "Classrooms",
+      "image": "/campus/learning-area.jpg"
+    },
+    {
+      "id": 108,
+      "title": "Institute office",
       "category": "Administration",
-      "image": "/uploads/faculty_office.jpg"
+      "image": "/campus/office.jpg"
     },
     {
       "id": 2,
       "title": "Urdu AI Workshop Group Photo",
       "category": "Workshops",
       "image": "/uploads/urduai_group.jpg"
-    },
-    {
-      "id": 1,
-      "title": "Main Campus Building Corridor",
-      "category": "Campus",
-      "image": "/uploads/gallery_hallway.png"
     }
   ],
   "alumni": [

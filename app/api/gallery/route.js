@@ -4,8 +4,12 @@ import { query } from "@/lib/db";
 import { gallerySchema } from "@/lib/validators";
 import { getPublicGallery, isDatabaseConfigured, getMockDB, saveMockDB } from "@/lib/content";
 
-export async function GET() {
+export async function GET(request) {
   try {
+    if (request.nextUrl.searchParams.has("admin")) {
+      await requireAdmin();
+      return ok({items: isDatabaseConfigured() ? await query("SELECT * FROM gallery ORDER BY id DESC") : getMockDB().gallery});
+    }
     return ok({ items: await getPublicGallery(200) });
   } catch (error) {
     return handleError(error);
@@ -30,3 +34,4 @@ export async function POST(request) {
     return handleError(error);
   }
 }
+

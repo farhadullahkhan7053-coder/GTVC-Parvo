@@ -62,3 +62,12 @@ Open `http://localhost:3000` for the website and `http://localhost:3000/admin/lo
 - Put uploaded files on durable storage for production hosting.
 - Replace placeholder phone/email/address and map embed with verified institute details.
 - Use HTTPS so admin cookies are transmitted securely.
+
+
+## Website and media upgrade
+
+Eight original campus photographs are provided under `public/campus/`. The homepage, gallery and contact page use actual institute images rather than generic artwork or an unverified map pin. For an existing MySQL installation run **only** `database/migrations/20261231_campus_photos.sql` (do not rerun the seed schema, which truncates tables).
+
+Visit `/admin/login` and sign in using a database administrator account. Open **Photos & videos**, select a file, add title and category, preview, and publish. Edit or delete records there; deleting removes the public gallery record but keeps the uploaded file for recovery. **Posts & announcements** supports published/draft status, optional image/PDF attachment and editing/deleting. Images max 4 MB; MP4/WebM video max 50 MB, subject to hosting limits.
+
+Production requires a real MySQL administrator account, HTTPS, a JWT_SECRET of at least 32 random characters, and MEDIA_DIRECTORY on a durable writable filesystem. The file API serves uploaded media including HTTP byte ranges for videos. Back up the database and media directory together. Serverless read-only or ephemeral filesystems (including default Vercel deployments) need a durable object-storage integration before uploads can work reliably; do not deploy this filesystem upload implementation there as-is. For local development without MySQL, explicitly configure LOCAL_ADMIN_EMAIL and LOCAL_ADMIN_PASSWORD and leave DB_HOST/DB_NAME unset. No default demo password is accepted.
