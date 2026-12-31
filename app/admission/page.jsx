@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarCheck, FileText, GraduationCap, ListChecks, Download, ArrowRight } from "lucide-react";
-import { getSettings } from "@/lib/content";
+import { getSettings } from "@/lib/institute-settings";
 
 export const metadata = { title: "Admission | GTVC (Women) Paroa" };
 

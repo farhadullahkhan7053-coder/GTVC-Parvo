@@ -1,8 +1,9 @@
+import { getSettings } from "@/lib/institute-settings";
 import { ok, handleError, readJson } from "@/lib/api";
 import { requireAdmin } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { settingsSchema } from "@/lib/validators";
-import { getSettings, isDatabaseConfigured, getMockDB, saveMockDB } from "@/lib/content";
+import { isDatabaseConfigured, getMockDB, saveMockDB } from "@/lib/content";
 
 export async function GET() {
   try {
@@ -31,3 +32,4 @@ export async function PUT(request) {
     return handleError(error);
   }
 }
+

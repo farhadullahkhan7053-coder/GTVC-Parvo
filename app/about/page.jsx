@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Building2, GraduationCap, Target, Eye, BookOpen } from 'lucide-react';
-import { getSettings } from '@/lib/content';
+import { getSettings } from '@/lib/institute-settings';
 export const metadata={title:'About | GTVC (Women) Paroa'};
 export default async function AboutPage(){
  const settings=await getSettings();

@@ -1,8 +1,9 @@
+import { getSettings } from "@/lib/institute-settings";
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, MapPin, GraduationCap, Monitor, Wrench, CalendarDays, ChevronRight, Mail } from 'lucide-react';
 import HeroSection from '@/components/HeroSection';
 import CourseCard from '@/components/CourseCard';
-import { getPublicAnnouncements, getPublicCourses, getPublicGallery, getSettings } from '@/lib/content';
+import { getPublicAnnouncements, getPublicCourses, getPublicGallery } from '@/lib/content';
 import { isVideo } from '@/lib/media';
 
 export const dynamic = 'force-dynamic';

@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import { getSettings } from "@/lib/content";
+import { getSettings } from "@/lib/institute-settings";
 
 export const metadata = { title: "Contact | GTVC (Women) Paroa" };
 

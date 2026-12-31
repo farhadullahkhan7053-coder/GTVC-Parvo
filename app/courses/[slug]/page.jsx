@@ -1,9 +1,10 @@
+import { getSettings } from "@/lib/institute-settings";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, GraduationCap, Briefcase, Award, CheckCircle } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
 import { getCourseImage } from "@/lib/course-images";
-import { getCourseBySlug, getPublicCourses, getSettings } from "@/lib/content";
+import { getCourseBySlug, getPublicCourses } from "@/lib/content";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

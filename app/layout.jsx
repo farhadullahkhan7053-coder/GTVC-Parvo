@@ -1,7 +1,7 @@
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getSettings } from "@/lib/content";
+import { getSettings } from "@/lib/institute-settings";
 
 export const revalidate = 60; // Revalidate settings every 60 seconds (ISR)
 
