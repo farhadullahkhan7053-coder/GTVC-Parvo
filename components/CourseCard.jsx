@@ -3,7 +3,7 @@ import { ArrowRight, Clock, GraduationCap } from 'lucide-react';
 import { getCourseImage } from '@/lib/course-images';
 export default function CourseCard({course}) {
   const {src,illustrative}=getCourseImage(course);
-  return <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-[#dde6df] bg-white shadow-sm transition-shadow hover:shadow-soft">
+  return <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-soft">
     <Link href={`/courses/${course.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-brand-100" aria-label={`View ${course.title}`}>
       {src?<img src={src} alt={`${course.title} — ${illustrative?'illustrative training scene':'training facility or activity'}`} loading="lazy" decoding="async" width={480} height={358} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"/>:<div className="grid h-full place-items-center text-brand-800"><GraduationCap size={40}/></div>}
       {illustrative&&<span className="absolute bottom-2 right-2 rounded-sm bg-black/70 px-2 py-1 text-[10px] text-white">Illustrative image</span>}

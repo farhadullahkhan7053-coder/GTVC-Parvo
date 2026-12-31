@@ -2,8 +2,8 @@
 module.exports = {
   content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}", "./lib/**/*.{js,jsx}"],
   theme: { extend: {
-    colors: { brand: {50:'#eef6f1',100:'#dcebe1',200:'#b4d6c3',350:'#85b8a0',500:'#358365',600:'#216b50',700:'#165940',800:'#104633',850:'#0d3b2b',900:'#10392b',950:'#09291f'}, gold:'#c89b43' },
-    boxShadow: {soft:'0 8px 24px rgba(14, 52, 38, 0.07)'},
+    colors: { brand: {50:'#edf5fd',100:'#d5e6fd',200:'#b3d4fc',350:'#77aefa',500:'#3b82f6',600:'#1d64f2',700:'#1a56db',800:'#1e429f',850:'#142d66',900:'#0b1a3e',950:'#070d1e'}, gold:'#eab308' },
+    boxShadow: {soft:'0 8px 24px rgba(11, 26, 62, 0.08)'},
     fontFamily: {sans:['Arial','Helvetica','sans-serif'],serif:['Georgia','Times New Roman','serif']}
   } },
   plugins: [require('@tailwindcss/forms')]
