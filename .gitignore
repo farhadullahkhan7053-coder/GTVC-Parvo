@@ -7,3 +7,7 @@ npm-debug.log*
 *.log
 
 media-storage/
+
+.env.local
+.env.*.local
+.vercel/

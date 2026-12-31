@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import AdminSidebar from "@/components/AdminSidebar";
 import AdminNavbar from "@/components/AdminNavbar";
 import { isVideo } from "@/lib/media";
+import { upload as uploadBlob } from "@vercel/blob/client";
 
 const emptyCourse = { title: "", slug: "", duration: "", eligibility: "", short_description: "", full_description: "", skills: "", career_opportunities: "", image: "", status: "published" };
 const emptyAnnouncement = { title: "", description: "", category: "General", date: new Date().toISOString().slice(0, 10), is_important: false, status: "published", attachment: "" };
@@ -60,9 +61,22 @@ function CrudManager({ title, api, empty, fields, uploadField, deleteOnly }) {
   async function upload(file) {
     setBusy(true);setMessage("Uploading…");
     try {
-      const data=new FormData();data.append("file",file);data.append("folder",gallery?"gallery":uploadField==="image"?"images":"files");
-      const json=await call("/api/upload",{method:"POST",body:data});
-      setForm(old=>({...old,[uploadField]:json.path}));
+      const folder=gallery?"gallery":uploadField==="image"?"images":"files";
+      const {mode}=await call("/api/upload");
+      let url;
+      if(mode==="blob") {
+        const types={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","application/pdf":"pdf","video/mp4":"mp4","video/webm":"webm"};
+        const extension=types[file.type];
+        if(!extension) throw Error("Choose a supported file type.");
+        const isVideoFile=file.type.startsWith("video/");
+        if(file.size>(isVideoFile?50:4)*1024*1024) throw Error("File exceeds the upload limit.");
+        const blob=await uploadBlob("gtvc-media/"+folder+"/"+crypto.randomUUID()+"."+extension,file,{access:"public",handleUploadUrl:"/api/blob-upload",multipart:isVideoFile});
+        url=blob.url;
+      } else if(mode==="filesystem") {
+        const data=new FormData();data.append("file",file);data.append("folder",folder);
+        url=(await call("/api/upload",{method:"POST",body:data})).path;
+      } else throw Error("Connect Vercel Blob storage to enable permanent uploads.");
+      setForm(old=>({...old,[uploadField]:url}));
       setMessage("Upload complete. Save to publish the record.");
     } catch(e){setMessage(e.message);setUploadKey(x=>x+1);}
     finally{setBusy(false);}

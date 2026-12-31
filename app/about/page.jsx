@@ -1,6 +1,6 @@
 import { getSettings } from "@/lib/content";
 
-export const metadata = { title: "About | GTVC Parova" };
+export const metadata = { title: "About | GTVC (Women) Paroa" };
 
 export default async function AboutPage() {
   const settings = await getSettings();
@@ -59,3 +59,4 @@ function Info({ title, text, delay }) {
     </div>
   );
 }
+

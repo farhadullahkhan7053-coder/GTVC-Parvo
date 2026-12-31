@@ -1,4 +1,4 @@
-# Government Technical And Vocational Centre For Girls Parova
+# Government Technical And Vocational Centre(Women) Paroa
 
 Complete Next.js website for an official educational institute with public pages, REST APIs, MySQL database, image uploads, authentication, and an admin dashboard.
 
@@ -70,4 +70,4 @@ Eight original campus photographs are provided under `public/campus/`. The homep
 
 Visit `/admin/login` and sign in using a database administrator account. Open **Photos & videos**, select a file, add title and category, preview, and publish. Edit or delete records there; deleting removes the public gallery record but keeps the uploaded file for recovery. **Posts & announcements** supports published/draft status, optional image/PDF attachment and editing/deleting. Images max 4 MB; MP4/WebM video max 50 MB, subject to hosting limits.
 
-Production requires a real MySQL administrator account, HTTPS, a JWT_SECRET of at least 32 random characters, and MEDIA_DIRECTORY on a durable writable filesystem. The file API serves uploaded media including HTTP byte ranges for videos. Back up the database and media directory together. Serverless read-only or ephemeral filesystems (including default Vercel deployments) need a durable object-storage integration before uploads can work reliably; do not deploy this filesystem upload implementation there as-is. For local development without MySQL, explicitly configure LOCAL_ADMIN_EMAIL and LOCAL_ADMIN_PASSWORD and leave DB_HOST/DB_NAME unset. No default demo password is accepted.
+Production requires a real MySQL administrator account, HTTPS, a JWT_SECRET of at least 32 random characters, and MEDIA_DIRECTORY on a durable writable filesystem. The file API serves uploaded media including HTTP byte ranges for videos. Back up the database and media directory together. Vercel deployments use a connected public Vercel Blob store for direct browser uploads. See VERCEL-DEPLOYMENT.md for storage, hosted MySQL and secure admin setup; the filesystem upload mode is disabled on Vercel. For local development without MySQL, explicitly configure LOCAL_ADMIN_EMAIL and LOCAL_ADMIN_PASSWORD and leave DB_HOST/DB_NAME unset. No default demo password is accepted.

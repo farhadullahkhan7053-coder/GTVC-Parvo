@@ -96,8 +96,8 @@ CREATE TABLE IF NOT EXISTS site_settings (
 INSERT INTO site_settings (id, institute_name, short_name, tagline, mission, vision, objectives, principal_message, phone, email, address, facebook, instagram, youtube, whatsapp)
 VALUES (
   1,
-  'Government Technical And Vocational College',
-  'GTVC Parova',
+  'Government Technical And Vocational Centre(Women) Paroa',
+  'GTVC (Women) Paroa',
   'Empowering Women Through Technical & Vocational Excellence',
   'To provide quality technical and vocational education that prepares women with practical skills, confidence, and professional discipline.',
   'To become a leading women-focused technical institute recognized for skill excellence, innovation, and employability.',
@@ -105,7 +105,7 @@ VALUES (
   'Our institute is committed to opening professional pathways for women through hands-on technical education, discipline, and modern learning practices.',
   '+92 966 000000',
   'gtvcwomenparoa@gmail.com',
-  'Parova, Dera Ismail Khan, Khyber Pakhtunkhwa, Pakistan',
+  'Paroa, Dera Ismail Khan, Khyber Pakhtunkhwa, Pakistan',
   'https://m.facebook.com/gtvcgparova',
   '',
   '',

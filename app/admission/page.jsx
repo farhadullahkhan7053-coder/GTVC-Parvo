@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CalendarCheck, FileText, GraduationCap, ListChecks, Download, ArrowRight } from "lucide-react";
 import { getSettings } from "@/lib/content";
 
-export const metadata = { title: "Admission | GTVC Parova" };
+export const metadata = { title: "Admission | GTVC (Women) Paroa" };
 
 export default async function AdmissionPage() {
   const settings = await getSettings();
@@ -181,3 +181,4 @@ function Info({ title, items, delay }) {
     </div>
   );
 }
+

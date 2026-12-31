@@ -2,7 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { getSettings } from "@/lib/content";
 
-export const metadata = { title: "Contact | GTVC Parova" };
+export const metadata = { title: "Contact | GTVC (Women) Paroa" };
 
 export default async function ContactPage() {
   const settings = await getSettings();
@@ -22,7 +22,7 @@ export default async function ContactPage() {
             <Info icon={Clock} label="Office Timing" value="Monday to Friday, 8:00 AM to 3:00 PM" />
             
             <figure className="mt-6 overflow-hidden rounded-xl border border-slate-200">
-              <img src="/campus/entrance.jpg" alt="GTVC Parova campus entrance" className="aspect-[4/3] w-full object-cover" loading="lazy"/>
+              <img src="/campus/entrance.jpg" alt="GTVC (Women) Paroa campus entrance" className="aspect-[4/3] w-full object-cover" loading="lazy"/>
               <figcaption className="p-4"><a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(settings.address)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700">Search for campus on Maps</a></figcaption>
             </figure>
           </div>

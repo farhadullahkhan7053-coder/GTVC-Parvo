@@ -1,6 +1,6 @@
 import { BookOpen, Brush, Building2, Computer, Scissors, Sparkles, UsersRound, Wrench } from "lucide-react";
 
-export const metadata = { title: "Facilities | GTVC Parova" };
+export const metadata = { title: "Facilities | GTVC (Women) Paroa" };
 
 const facilities = [
   ["Computer Lab", Computer],

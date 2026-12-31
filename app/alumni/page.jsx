@@ -1,7 +1,7 @@
 import AlumniForm from "@/components/AlumniForm";
 import { query } from "@/lib/db";
 
-export const metadata = { title: "Alumni Portal | GTVC Parova" };
+export const metadata = { title: "Alumni Portal | GTVC (Women) Paroa" };
 
 export default async function AlumniPage() {
   let alumni = [];
@@ -14,7 +14,7 @@ export default async function AlumniPage() {
       <div className="container">
         <div className="animate-fade-in-down">
           <p className="font-extrabold text-gold uppercase tracking-wider text-xs">Alumni Portal</p>
-          <h1 className="section-title mt-3 text-brand-950 font-black tracking-tight leading-none">Register and connect with GTVC (G) Parova alumni</h1>
+          <h1 className="section-title mt-3 text-brand-950 font-black tracking-tight leading-none">Register and connect with GTVC (Women) Paroa alumni</h1>
         </div>
         
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-start">
@@ -58,3 +58,4 @@ export default async function AlumniPage() {
     </section>
   );
 }
+

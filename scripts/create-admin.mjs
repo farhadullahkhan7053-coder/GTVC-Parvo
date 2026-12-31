@@ -12,7 +12,8 @@ const connection = await mysql.createConnection({
   port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "gpiw_di_khan"
+  database: process.env.DB_NAME || "gpiw_di_khan",
+  ...(process.env.DB_SSL === "true" ? {ssl:{rejectUnauthorized:true}} : {})
 });
 
 const hash = await bcrypt.hash(password, 12);
@@ -22,3 +23,4 @@ await connection.execute(
 );
 await connection.end();
 console.log(`Admin user ready: ${email}`);
+
